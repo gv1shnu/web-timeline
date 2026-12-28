@@ -1,5 +1,11 @@
 # web-timeline
 
+![Python](https://img.shields.io/badge/python-3-3776AB)
+![Flask](https://img.shields.io/badge/flask-3-3BABC3)
+![Scanning](https://img.shields.io/badge/scanning-ProjectDiscovery%20suite-8250DF)
+![Testing](https://img.shields.io/badge/testing-sqlmap%20%2B%20dalfox-B22222)
+![Reports](https://img.shields.io/badge/reports-Jinja2-B41717)
+
 A staged, **tiered web-application offensive-security pipeline**. Feed it target
 domains and it runs passive reconnaissance → active scanning & enumeration →
 **exploitation**, producing a normalized JSON dataset and a browsable HTML
