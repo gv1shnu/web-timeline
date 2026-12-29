@@ -24,9 +24,11 @@ class PortScanStage(Stage):
     requires_any_tool = False  # handled explicitly below
 
     def execute(self, ctx: StageContext, record: StageRun) -> str:
-        resolved = [h.name for h in ctx.results.hosts.values() if h.resolved]
+        # Prefer resolved hosts; fall back to all known hosts (e.g. if dnsx is absent).
+        resolved = [h.name for h in ctx.results.hosts.values() if h.resolved] \
+            or list(ctx.results.hosts.keys())
         if not resolved:
-            return "no resolved hosts to scan"
+            return "no hosts to scan"
 
         sdir = ctx.stage_dir(self.name)
         targets_file = sdir / "targets.txt"

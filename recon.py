@@ -122,7 +122,10 @@ def main(argv: list[str]) -> int:
         config.active = True       # offensive tier implies active
         config.offensive = True
 
-    if config.active and not args.yes and sys.stdin.isatty():
+    if config.active and not args.yes:
+        if not sys.stdin.isatty():
+            print("error: active/offensive mode requires interactive confirmation or --yes.")
+            return 1
         if not confirm_active(domains, offensive=config.offensive):
             print("\n  Aborted. (Run without --active/--exploit for passive-only recon.)")
             return 1

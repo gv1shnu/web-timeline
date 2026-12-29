@@ -41,9 +41,9 @@ class Orchestrator:
         ctx = StageContext(config=self.config, results=results, run_dir=run_dir,
                            targets=self.targets, log=self.log)
 
+        mode = "OFFENSIVE" if self.config.offensive else ("ACTIVE" if self.config.active else "passive")
         self.log.info(f"Targets: {', '.join(self.targets)}")
-        self.log.info(f"Mode: {'ACTIVE' if self.config.active else 'passive'}  ·  "
-                      f"Output: {run_dir}")
+        self.log.info(f"Mode: {mode}  ·  Output: {run_dir}")
 
         for stage_cls in STAGE_CLASSES:
             stage = stage_cls()

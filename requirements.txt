@@ -1,4 +1,4 @@
-# Python dependencies for the ceh-automation orchestrator.
+# Python dependencies for the web-timeline orchestrator.
 # The heavy lifting is done by external CLI tools (see scripts/install_tools.sh).
 PyYAML>=6.0
 Jinja2>=3.1

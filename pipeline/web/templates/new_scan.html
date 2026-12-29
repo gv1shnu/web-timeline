@@ -33,15 +33,23 @@
   <div class="check">
     <input type="checkbox" id="active" name="active" onchange="toggleAuth()">
     <div>
-      <div class="t">Active mode — port scan + nuclei vulnerability scan</div>
+      <div class="t">Active mode — port scan + vulnerability &amp; injection detection</div>
       <div class="d">Sends real scan traffic to the targets. Off = passive (safe) recon only.</div>
+    </div>
+  </div>
+
+  <div class="check warn">
+    <input type="checkbox" id="offensive" name="offensive" onchange="toggleAuth()">
+    <div>
+      <div class="t">Offensive mode — exploitation, credential attacks &amp; data extraction</div>
+      <div class="d">Implies active mode. Only use with explicit written authorization.</div>
     </div>
   </div>
 
   <div class="check warn" id="authRow">
     <input type="checkbox" id="authorized" name="authorized">
     <div>
-      <div class="t">I am authorized to actively scan these targets</div>
+      <div class="t">I am authorized to actively scan/test these targets</div>
       <div class="d">Only enable for systems you own or have written permission to test.</div>
     </div>
   </div>
@@ -51,13 +59,19 @@
 
 <script>
   function toggleAuth() {
+    var activeEl = document.getElementById('active');
+    var offensiveEl = document.getElementById('offensive');
+    if (offensiveEl.checked && !activeEl.checked) {
+      activeEl.checked = true;
+    }
     document.getElementById('authRow').style.display =
-      document.getElementById('active').checked ? 'flex' : 'none';
+      (activeEl.checked || offensiveEl.checked) ? 'flex' : 'none';
   }
   function check() {
-    if (document.getElementById('active').checked &&
-        !document.getElementById('authorized').checked) {
-      alert('Confirm you are authorized to actively scan these targets.');
+    var needsAuth = document.getElementById('active').checked ||
+                    document.getElementById('offensive').checked;
+    if (needsAuth && !document.getElementById('authorized').checked) {
+      alert('Confirm you are authorized to test these targets.');
       return false;
     }
     return true;
