@@ -1,5 +1,11 @@
 # web-timeline
 
+![Python](https://img.shields.io/badge/python-3-3776AB)
+![Flask](https://img.shields.io/badge/flask-3-3BABC3)
+![Scanning](https://img.shields.io/badge/scanning-ProjectDiscovery%20suite-8250DF)
+![Testing](https://img.shields.io/badge/testing-sqlmap%20%2B%20dalfox-B22222)
+![Reports](https://img.shields.io/badge/reports-Jinja2-B41717)
+
 A staged web security testing pipeline for authorised lab use. Given one or more target domains, it runs external recon, scanning, and exploitation tools in order and outputs a normalized `results.json` and an HTML report (`report.html`). You can run it from the CLI (`recon.py`) or a local Flask dashboard (`serve.py`).
 
 > **Authorised use only.** Only run `web-timeline` against systems you own or have explicit written permission to test (such as a local lab or an authorised engagement). Active and offensive modes send real scan and attack traffic. You are responsible for staying in scope and complying with applicable laws.
